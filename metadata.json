@@ -1,0 +1,9 @@
+{
+  "name": "Naibunchi (นายบัญชี) 0902.2569 Rev. 1.0 Before end",
+  "description": "A smart daily income-expense tracker for households, small shops, and monks. Features real-time data synchronization with Firebase and AI-powered financial insights.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "geolocation"
+  ]
+}

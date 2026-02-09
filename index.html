@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover" />
+    <title>Naibunchi - Smart Account Book</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: '#059669', // Emerald 600
+              secondary: '#d97706', // Amber 600
+            },
+            animation: {
+              'fade-in': 'fadeIn 0.5s ease-out',
+              'pop-in': 'popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275)',
+              'slow-pulse': 'pulse 8s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+              'candle-flicker': 'candleFlicker 4s infinite'
+            },
+            keyframes: {
+              fadeIn: {
+                '0%': { opacity: '0' },
+                '100%': { opacity: '1' }
+              },
+              popIn: {
+                '0%': { opacity: '0', transform: 'scale(0.9)' },
+                '100%': { opacity: '1', transform: 'scale(1)' }
+              },
+              candleFlicker: {
+                '0%, 100%': { opacity: '0.3', transform: 'scale(1)' },
+                '50%': { opacity: '0.4', transform: 'scale(1.02)' },
+                '25%, 75%': { opacity: '0.35' }
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      :root {
+        --app-height: 100dvh;
+      }
+
+      body {
+        height: var(--app-height);
+        overflow: hidden;
+      }
+
+      #root {
+        height: 100%;
+      }
+
+      /* Font Zoom Classes */
+      .font-zoom-normal { font-size: 16px; }
+      .font-zoom-large { font-size: 18px; }
+      .font-zoom-xl { font-size: 20px; }
+
+      /* Dynamic Ambiance Theme Classes */
+      .sky-container {
+        transition: background-image 1.5s ease-in-out, background-color 1s ease-in-out;
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        height: var(--app-height);
+        background-color: #0f172a;
+      }
+      
+      .sky-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        transition: background 1.5s ease-in-out, opacity 1s ease-in-out;
+      }
+
+      /* INTERNAL AMBIANCE */
+      .light-candle { background-image: url('https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=2000&q=80'); }
+      .light-bulb { background-image: url('https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=2000&q=80'); }
+      .light-dim { background-image: url('https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=2000&q=80'); }
+      
+      /* New Indoor Options */
+      .light-modern_office { background-image: url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=2000&q=80'); }
+      .light-coffee_shop { background-image: url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=2000&q=80'); }
+      .light-messy_office { background-image: url('https://images.unsplash.com/photo-1585829365291-17823862840c?auto=format&fit=crop&w=2000&q=80'); }
+      
+      /* Light Effects for Indoor */
+      .light-candle .sky-overlay { 
+        background: radial-gradient(circle at 50% 50%, rgba(255, 140, 0, 0.4), rgba(0, 0, 0, 0.8)); 
+        opacity: 1;
+        animation: candleFlicker 3s infinite;
+      }
+      .light-bulb .sky-overlay { 
+        background: linear-gradient(to bottom, rgba(255, 255, 240, 0.15), rgba(255, 255, 255, 0.1)); 
+        opacity: 1;
+      }
+      .light-dim .sky-overlay { 
+        background: rgba(0, 0, 0, 0.75); 
+        opacity: 1;
+      }
+      .light-modern_office .sky-overlay { background: rgba(255, 255, 255, 0.05); opacity: 1; }
+      .light-coffee_shop .sky-overlay { background: rgba(217, 119, 6, 0.05); opacity: 1; }
+      .light-messy_office .sky-overlay { background: rgba(0, 0, 0, 0.1); opacity: 1; }
+
+      /* Custom Scrollbar Styles */
+      .custom-scrollbar::-webkit-scrollbar {
+        width: 16px; 
+        height: 16px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: rgba(79, 70, 229, 0.25);
+        border-radius: 20px;
+        border: 4px solid transparent; 
+        background-clip: content-box;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+        background: rgba(79, 70, 229, 0.5);
+        background-clip: content-box;
+      }
+
+      /* Safe Area for Notch devices */
+      .safe-top { padding-top: env(safe-area-inset-top); }
+      .safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+    </style>
+    <script type="importmap">
+    {
+      "imports": {
+        "react/": "https://esm.sh/react@^19.2.3/",
+        "react": "https://esm.sh/react@^19.2.3",
+        "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+        "recharts": "https://esm.sh/recharts@^3.6.0",
+        "firebase/": "https://esm.sh/firebase@^12.7.0/",
+        "@google/genai": "https://esm.sh/@google/genai@^1.35.0",
+        "jsqr": "https://esm.sh/jsqr@1.4.0",
+        "qrcode": "https://esm.sh/qrcode@1.5.3",
+        "html2canvas": "https://esm.sh/html2canvas@1.4.1"
+      }
+    }
+    </script>
+  </head>
+  <body class="min-h-screen text-gray-800 antialiased selection:bg-orange-200">
+    <div id="root"></div>
+  </body>
+</html>
